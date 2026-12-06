@@ -1,0 +1,16 @@
+{
+  "name": "experienced-time-browser-check",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "install-browser": "playwright install chromium",
+    "test": "node runner.mjs accelerated",
+    "test:real-clock": "node runner.mjs real-clock"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

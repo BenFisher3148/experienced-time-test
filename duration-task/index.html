@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Experienced Time Experiment</title>
+  <link rel="stylesheet" href="./task.css">
+  <script type="module" src="./task.mjs"></script>
+</head>
+<body>
+  <main class="workspace">
+    <section id="setup" class="panel">
+      <h1 tabindex="-1">Experienced Time Experiment</h1>
+      <p>Prepare a rule during each interval. After a pair, choose which interval seemed longer.</p>
+      <ol class="instructions">
+        <li>Keep looking at the centre of the screen.</li>
+        <li>Before each interval, learn the sequence of rules. Start with the first rule and advance one position at each circle cue, even when the rule repeats.</li>
+        <li>If a digit appears, answer using the current rule. Wait for the digit or the duration question before responding.</li>
+      </ol>
+      <p class="note">This task runs in your browser. You can download the session log at the end.</p>
+      <button id="begin" type="button">Practice the rules</button>
+      <p id="setup-error" class="note" role="alert" hidden></p>
+      <noscript><p>Enable JavaScript to use the experiment.</p></noscript>
+    </section>
+
+    <section id="practice" class="panel" hidden>
+      <h1 tabindex="-1">Rule practice</h1>
+      <p id="practice-rule"></p>
+      <p id="practice-digit" class="digit"></p>
+      <div class="actions">
+        <button type="button" data-practice="yes">Yes</button>
+        <button type="button" data-practice="no" class="secondary">No</button>
+      </div>
+      <p id="practice-feedback" class="note" role="status"></p>
+    </section>
+
+    <section id="prepare" class="panel" hidden>
+      <p id="progress" class="note"></p>
+      <h1 id="interval-title" tabindex="-1"></h1>
+      <dl class="rule-key">
+        <div><dt>A</dt><dd id="rule-a"></dd></div>
+        <div><dt>B</dt><dd id="rule-b"></dd></div>
+      </dl>
+      <ol id="sequence" class="sequence" aria-label="Rule sequence"></ol>
+      <button id="start-interval" type="button">Start interval</button>
+    </section>
+
+    <section id="response" class="panel" hidden>
+      <h1 id="response-title" tabindex="-1"></h1>
+      <p id="probe-digit" class="digit" aria-label="" hidden></p>
+      <div class="actions">
+        <button id="response-first" type="button"></button>
+        <button id="response-second" type="button" class="secondary"></button>
+      </div>
+    </section>
+
+    <section id="finished" class="panel" hidden>
+      <h1 tabindex="-1">Session complete</h1>
+      <p>Download your session log before closing this tab.</p>
+      <button id="download" type="button">Download session log</button>
+      <p id="session-details" class="note"></p>
+    </section>
+  </main>
+  <div id="stimulus" data-frame="blank" aria-hidden="true" hidden><span></span></div>
+</body>
+</html>
