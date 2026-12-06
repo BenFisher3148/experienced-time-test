@@ -1,0 +1,105 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #202b35;
+  background: #f2f4f6;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; }
+body.presenting { overflow: hidden; }
+
+.workspace {
+  display: grid;
+  min-height: 100vh;
+  padding: clamp(1rem, 5vw, 3rem);
+  place-items: center;
+}
+
+.panel {
+  width: min(100%, 42rem);
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  background: #fff;
+  border: 1px solid #ccd5dc;
+  border-radius: .75rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  line-height: 1.12;
+}
+
+p, li, dd { line-height: 1.55; }
+.instructions { padding-left: 1.4rem; }
+.instructions li + li { margin-top: .45rem; }
+.note { font-size: .9rem; color: #4a5763; }
+#progress { margin-top: 0; }
+#session-details { overflow-wrap: anywhere; }
+
+button {
+  min-height: 2.75rem;
+  padding: .55rem 1rem;
+  border: 1px solid #16477e;
+  border-radius: .4rem;
+  background: #16477e;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button.secondary { background: #fff; color: #16477e; }
+button:hover { background: #11385f; color: #fff; }
+button:focus-visible { outline: 3px solid #0879cb; outline-offset: 3px; }
+button:disabled { opacity: .6; cursor: default; }
+
+.rule-key { display: grid; gap: .5rem; }
+.rule-key div { display: flex; gap: .65rem; align-items: baseline; }
+.rule-key dt { font-weight: 750; }
+.rule-key dd { margin: 0; }
+
+.sequence, .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.sequence { padding: 0; margin: 1.2rem 0; list-style: none; }
+.sequence li {
+  display: grid;
+  place-items: center;
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  border: 1px solid #ccd5dc;
+  border-radius: .3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.digit {
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  font-weight: 700;
+  margin: .8rem 0 1.35rem;
+}
+
+#stimulus {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #e8e8e8;
+}
+
+#stimulus[data-frame="fixation"] span,
+#stimulus[data-frame="cue"] span {
+  border-radius: 50%;
+  display: block;
+  height: 8px;
+  width: 8px;
+  background: #202020;
+}
+
+#stimulus[data-frame="cue"] span {
+  height: 48px;
+  width: 48px;
+  border: 3px solid #202020;
+  background: none;
+}
